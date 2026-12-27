@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.cache/
+docs/atlas.json
+docs/atlas.csv
+docs/atlas.yaml
