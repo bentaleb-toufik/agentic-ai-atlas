@@ -25,7 +25,7 @@ def row(kind, key, name, provider, url, category, price="unknown", **extra):
                 url=url, category=category, price=price, **extra)
 
 
-def records(cached=False, pages=500):
+def records(cached=False, pages=None):
     for line in (ROOT / "agents.tsv").read_text().splitlines():
         name, provider, link = line.split("\t")
         yield row("agent", name, name, provider, link, "orchestration")
@@ -80,7 +80,7 @@ def validate(rows, previous=None):
     return counts
 
 
-def build(cached=False, pages=500):
+def build(cached=False, pages=None):
     unique = {}
     for r in records(cached, pages):
         unique[r["id"]] = r
@@ -109,4 +109,4 @@ def export(rows):
 
 
 if __name__ == "__main__":
-    build("--cached" in sys.argv, int(sys.argv[-1]) if "--cached" in sys.argv else 500)
+    build("--cached" in sys.argv, int(sys.argv[-1]) if "--cached" in sys.argv else None)
